@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>健身知识问答助手</title>
+  <link rel="stylesheet" href="/static/style.css?v=20261124" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">FIT</div>
+        <div class="brand-text">
+          <h1>健身知识助手</h1>
+          <p>FitMind · Chroma 知识库 · LCEL Chain</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="status">
+          <span class="dot" id="statusDot"></span>
+          <span id="statusText">连接中…</span>
+        </div>
+        <button id="newChatBtn" class="new-chat" type="button">新对话</button>
+      </div>
+    </header>
+
+    <main class="chat">
+      <section id="messageList" class="messages">
+        <div id="welcome" class="welcome">
+          <div class="welcome-badge">AI 健身顾问</div>
+          <h2>今天想练点什么？</h2>
+          <p>基于知识库中的动作规范与器械使用说明，为你提供有依据的训练建议。</p>
+          <div class="examples">
+            <button class="example" data-question="跑步机可以单独开启坡度模式吗？">跑步机坡度怎么用？</button>
+            <button class="example" data-question="椭圆机如何设置运动时长？">椭圆机练多久合适？</button>
+            <button class="example" data-question="动感单车坐姿骑行的动作规范是什么？">动感单车正确坐姿</button>
+            <button class="example" data-question="深蹲膝盖内扣怎么纠正？">深蹲膝盖内扣</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="composer-area">
+        <form id="composer" class="composer">
+          <textarea id="questionInput" rows="1" placeholder="描述你的训练问题，例如：跑步机可以单独开启坡度模式吗？"></textarea>
+          <button id="sendBtn" type="submit"><span class="send-text">发送</span></button>
+        </form>
+        <p class="disclaimer">回答基于知识库检索生成，仅供参考；训练前请充分热身，如有伤痛请咨询医生。</p>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/static/app.js?v=20261124"></script>
+</body>
+</html>
